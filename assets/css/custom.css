@@ -1,0 +1,54 @@
+/* Small additions and fixes on top of the original design system. */
+
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Wider wordmark for the Nishad Joshi logo */
+.site-header__logo img {
+  width: 220px !important;
+}
+
+.site-footer__logo img {
+  width: 220px !important;
+}
+
+/* Footer legal separator */
+.site-footer__sep {
+  opacity: 0.5;
+}
+
+/* Keep the mobile menu scrollable and above the page */
+.site-nav.is-open {
+  max-height: 100dvh;
+}
+
+/* Nicer focus ring for the round controls */
+.carousel__btn:focus-visible,
+.site-header__toggle:focus-visible,
+.site-nav__close:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Form success state */
+.subscribe-form.is-success .subscribe-form__status {
+  color: var(--color-fg-1);
+  font-weight: 600;
+}
+
+/* When the mega menu is open, make the toggle look active */
+.site-nav__mega-toggle[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
