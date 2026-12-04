@@ -17,6 +17,17 @@ body {
   width: 220px !important;
 }
 
+/* Project card illustration */
+.help__card-icon {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.help__card-icon + .help__card-title {
+  margin-top: calc(var(--space-small) + 8px);
+}
+
 /* Footer legal separator */
 .site-footer__sep {
   opacity: 0.5;
