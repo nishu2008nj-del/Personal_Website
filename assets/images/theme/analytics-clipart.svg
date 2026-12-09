@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="110" viewBox="0 0 120 110" fill="none">
+  <rect x="6" y="12" width="108" height="86" rx="12" fill="#2A2434" stroke="#F2EDE6" stroke-width="4"/>
+  <circle cx="18" cy="24" r="3.5" fill="#FD976D"/>
+  <circle cx="29" cy="24" r="3.5" fill="#F2EDE6" opacity=".2"/>
+  <circle cx="40" cy="24" r="3.5" fill="#F2EDE6" opacity=".2"/>
+  <rect x="20" y="56" width="13" height="26" rx="3" fill="#FD976D" opacity=".55"/>
+  <rect x="39" y="46" width="13" height="36" rx="3" fill="#FD976D" opacity=".8"/>
+  <rect x="58" y="36" width="13" height="46" rx="3" fill="#FD976D"/>
+  <rect x="77" y="50" width="13" height="32" rx="3" fill="#FD976D" opacity=".8"/>
+  <path d="M22 52 L45 41 L62 46 L83 31" stroke="#F2EDE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M75 30 L84 30 L84 39" stroke="#F2EDE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="68" r="13" fill="#2A2434" stroke="#F2EDE6" stroke-width="4"/>
+  <path d="M98 78 L106 86" stroke="#F2EDE6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M13 37l2.2 4.4 4.4 2.2-4.4 2.2-2.2 4.4-2.2-4.4-4.4-2.2 4.4-2.2z" fill="#FD976D"/>
+</svg>

@@ -10,11 +10,62 @@ body {
 
 /* Wider wordmark for the Nishad Joshi logo */
 .site-header__logo img {
-  width: 220px !important;
+  width: clamp(220px, 18vw, 250px) !important;
 }
 
 .site-footer__logo img {
   width: 220px !important;
+}
+
+/* Hero feature heading (replaces the Superfocus logo) */
+.home-hero__feature-title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--text-large);
+  font-weight: 700;
+  line-height: var(--leading-tiny);
+  letter-spacing: -0.02em;
+}
+
+/* Experience list inside the hero feature card */
+.home-hero__feature.home-hero__feature--experience {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.experience-list {
+  margin-top: var(--space-medium);
+  display: grid;
+  gap: var(--space-medium);
+}
+
+.experience-item + .experience-item {
+  padding-top: var(--space-medium);
+  border-top: 1px solid rgba(27, 22, 36, 0.12);
+}
+
+.experience-item__title {
+  font-size: var(--text-medium);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.experience-item__date {
+  margin-top: 2px;
+  color: var(--color-fg-3);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.experience-item__bullets {
+  margin-top: var(--space-small);
+  padding-left: 1.15em;
+  list-style: disc;
+  font-size: var(--text-small);
+  line-height: var(--leading-medium);
+}
+
+.experience-item__bullets li + li {
+  margin-top: 6px;
 }
 
 /* Project card illustration */
@@ -26,6 +77,26 @@ body {
 
 .help__card-icon + .help__card-title {
   margin-top: calc(var(--space-small) + 8px);
+}
+
+/* Experience card date + bullet list */
+.help__card-date {
+  margin-top: 4px;
+  color: var(--color-fg-3);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.help__card-bullets {
+  margin-top: var(--space-small);
+  padding-left: 1.15em;
+  list-style: disc;
+  font-size: var(--text-small);
+  line-height: var(--leading-medium);
+}
+
+.help__card-bullets li + li {
+  margin-top: 8px;
 }
 
 /* Footer legal separator */
@@ -58,8 +129,262 @@ body {
   text-underline-offset: 6px;
 }
 
+/* Header social links */
+.site-nav__social,
+.site-header__social {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-header__social {
+  display: none;
+}
+
+.site-nav__social-link,
+.site-header__social-link {
+  display: inline-flex;
+  color: #fff;
+  border-radius: 4px;
+  line-height: 0;
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.site-nav__social-link svg,
+.site-header__social-link svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.site-nav__social-link:hover,
+.site-header__social-link:hover {
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.site-nav__social-link:focus-visible,
+.site-header__social-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+@media (min-width: 581px) and (max-width: 1280px) {
+  .site-header__social {
+    display: flex;
+  }
+}
+
+/* ===== Dark theme ===== */
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-primary);
+  --color-bg-1: #0e0c12;
+  --color-bg-2: #16131c;
+  --color-bg-3: #1d1926;
+  --color-bg-4: #292233;
+  --color-fg-1: #f5f1ea;
+  --color-fg-2: #ccc6d5;
+  --color-fg-3: #a29caf;
+  --color-fg-4: #827c8f;
+  --shadow-card: 0 50px 80px -15px rgba(0, 0, 0, 0.65);
+  --shadow-card-sidebar: 0 32px 64px -15px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-natural: 6px 6px 9px rgba(0, 0, 0, 0.45);
+  --shadow-deep: 12px 12px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark versions of the decorative wave backgrounds */
+.home-hero[data-astro-cid-lcdefpme] {
+  background-image: url("../images/wp/wave-dark.webp");
+}
+
+.about[data-astro-cid-lcdefpme] {
+  background-image: url("../images/wp/wave_about-dark.webp");
+}
+
+/* About → contact block */
+.about__cols--contact[data-astro-cid-lcdefpme] {
+  justify-content: flex-start;
+}
+
+.about__cols--contact[data-astro-cid-lcdefpme] .about__body[data-astro-cid-lcdefpme] {
+  flex-basis: min(100%, 640px);
+  max-width: 640px;
+}
+
+.subscribe-band__band[data-astro-cid-uimfo6mt] {
+  background-image: url("../images/wp/wave_bg-dark.webp");
+}
+
+/* Keep the hand-drawn wordmark readable on dark surfaces */
+.site-header__logo img,
+.site-footer__logo img {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
+}
+
+/* Elevated surfaces */
+.card {
+  background: var(--color-bg-3);
+}
+
+.card--tint {
+  background: var(--color-bg-2);
+}
+
+.subscribe-band__card[data-astro-cid-uimfo6mt] {
+  background: var(--color-bg-3);
+}
+
+/* Card + carousel hover states */
+.help__card[data-astro-cid-lcdefpme]:hover,
+.help__card[data-astro-cid-lcdefpme]:focus-within {
+  background: var(--color-bg-4);
+  box-shadow: inset 0 0 0 2px rgba(245, 241, 234, 0.12), 0 30px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.help__card--orange[data-astro-cid-lcdefpme]:hover,
+.help__card--orange[data-astro-cid-lcdefpme]:focus-within {
+  background: #2b2018;
+  box-shadow: inset 0 0 0 2px rgba(253, 151, 109, 0.55), 0 30px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.help__card--purple[data-astro-cid-lcdefpme]:hover,
+.help__card--purple[data-astro-cid-lcdefpme]:focus-within {
+  background: #271d34;
+  box-shadow: inset 0 0 0 2px rgba(201, 177, 251, 0.55), 0 30px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.help__card--yellow[data-astro-cid-lcdefpme]:hover,
+.help__card--yellow[data-astro-cid-lcdefpme]:focus-within {
+  background: #2b2417;
+  box-shadow: inset 0 0 0 2px rgba(253, 212, 107, 0.55), 0 30px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.help__card--blue[data-astro-cid-lcdefpme]:hover,
+.help__card--blue[data-astro-cid-lcdefpme]:focus-within {
+  background: #142732;
+  box-shadow: inset 0 0 0 2px rgba(93, 205, 241, 0.55), 0 30px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* Recolor dark outlines in the inline project illustrations */
+.help__card[data-astro-cid-lcdefpme] svg path[fill="black"],
+.help__card[data-astro-cid-lcdefpme] svg path[fill="#1B1624"] {
+  fill: var(--color-fg-1);
+}
+
+.help__card[data-astro-cid-lcdefpme]:hover .ali-icon-highlight,
+.help__card[data-astro-cid-lcdefpme]:focus-within .ali-icon-highlight {
+  fill: var(--color-fg-1);
+}
+
+.media-card[data-astro-cid-hev3rk2g]:hover,
+.media-card[data-astro-cid-hev3rk2g]:focus-within {
+  background: var(--color-bg-3);
+  box-shadow: inset 0 0 0 2px rgba(93, 205, 241, 0.5), 0 30px 40px -15px rgba(0, 0, 0, 0.55);
+}
+
+.carousel__track > li:hover .media-card[data-astro-cid-hev3rk2g],
+.carousel__track .media-card[data-astro-cid-hev3rk2g]:focus-within {
+  background: var(--color-bg-3);
+  box-shadow: inset 0 0 0 2px rgba(253, 151, 109, 0.55), 0 30px 40px -15px rgba(0, 0, 0, 0.55);
+}
+
+::selection {
+  background: rgba(93, 205, 241, 0.35);
+  color: var(--color-fg-1);
+}
+
+html {
+  scrollbar-color: #3a3346 #14111a;
+}
+
+/* Colored buttons keep dark labels */
+.btn,
+.btn:hover,
+.site-header__toggle[data-astro-cid-nen7h5rs],
+.carousel__btn[data-astro-cid-oulirr76],
+.subscribe-form__button[data-astro-cid-7u2mu3qg] {
+  color: #1b1624;
+}
+
+.carousel__btn[data-astro-cid-oulirr76]:after {
+  background: #1b1624;
+}
+
+/* Misc light-theme leftovers */
+.site-nav[data-astro-cid-nen7h5rs].is-open {
+  box-shadow: 0 32px 64px -15px rgba(0, 0, 0, 0.7);
+}
+
+.skip-link {
+  color: var(--color-bg-1);
+}
+
+.subscribe-form__check[data-astro-cid-7u2mu3qg] {
+  color: var(--color-fg-2);
+}
+
+.subscribe-form--optin[data-astro-cid-7u2mu3qg] .subscribe-form__input[data-astro-cid-7u2mu3qg] {
+  color: var(--color-fg-1);
+}
+
+.experience-item + .experience-item {
+  border-top-color: rgba(245, 241, 234, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Narrow tablet: keep logo, social icons and Resume on one row */
+@media (min-width: 581px) and (max-width: 639px) {
+  .site-header .site-header__logo img {
+    width: 190px !important;
+  }
+
+  .site-header .site-header__social {
+    gap: 12px;
+  }
+}
+
+/* Compact footer */
+.site-footer .site-footer__main {
+  padding-block: 0;
+}
+
+.site-footer .site-footer__inner {
+  margin-top: var(--space-medium);
+  padding-block: var(--space-medium);
+}
+
+.site-footer .site-footer__grid {
+  align-items: start;
+  gap: var(--space-medium) var(--space-xx-large);
+}
+
+.site-footer .site-footer__logo img {
+  width: 160px !important;
+}
+
+.site-footer .site-footer__heading {
+  padding-bottom: 4px;
+}
+
+.site-footer .site-footer__col li {
+  margin-top: 6px;
+}
+
+@media (min-width: 782px) {
+  .site-footer .site-footer__links {
+    justify-content: flex-end;
+    gap: var(--space-large);
+  }
+
+  .site-footer .site-footer__col {
+    flex: 0 0 auto;
   }
 }
