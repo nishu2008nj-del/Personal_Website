@@ -10,7 +10,7 @@ body {
 
 /* Wider wordmark for the Nishad Joshi logo */
 .site-header__logo img {
-  width: clamp(220px, 18vw, 250px) !important;
+  width: clamp(260px, 21vw, 290px) !important;
 }
 
 .site-footer__logo img {
@@ -371,16 +371,27 @@ html {
 }
 
 .site-footer .site-footer__heading {
-  padding-bottom: 4px;
+  padding-bottom: 0;
 }
 
 .site-footer .site-footer__col li {
-  margin-top: 6px;
+  margin-top: 2px;
+  line-height: var(--leading-small);
 }
 
 @media (min-width: 782px) {
+  /* Keep the link columns tight against the logo instead of pushed to the right */
+  .site-footer .site-footer__grid {
+    column-gap: var(--space-large);
+  }
+
+  .site-footer .site-footer__brand,
   .site-footer .site-footer__links {
-    justify-content: flex-end;
+    flex: 0 0 auto;
+  }
+
+  .site-footer .site-footer__links {
+    justify-content: flex-start;
     gap: var(--space-large);
   }
 
