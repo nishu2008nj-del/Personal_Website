@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1B1624"/><text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#FD976D">A</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nishad Joshi">
+  <rect width="64" height="64" rx="14" fill="#F9F6F3"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="-2" fill="#1B1624">NJ</text>
+  <path d="M12 48.5c6.2-5.4 12.4-7.2 19.2-4.2 6.1 2.7 12.4 2.4 20.8-1.6" fill="none" stroke="#5DCDF1" stroke-width="5" stroke-linecap="round"/>
+</svg>
